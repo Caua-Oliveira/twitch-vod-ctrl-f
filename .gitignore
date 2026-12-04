@@ -1,0 +1,15 @@
+# Build / release packages
+dist/
+*.zip
+*.xpi
+
+# Dependencies (none required, ignored just in case)
+node_modules/
+
+# OS & editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.vscode/
+.idea/

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VOD Ctrl+F Settings</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <img src="../icons/icon48.png" alt="VOD Ctrl+F" class="brand-icon" />
+        <div>
+          <h1>VOD Ctrl+F</h1>
+          <p class="subtitle">Twitch VOD Chat &amp; User Search</p>
+        </div>
+      </div>
+      <span class="shortcut-badge" title="Shortcut on Twitch VOD pages">Ctrl+Shift+F</span>
+    </header>
+
+    <div id="perm-banner" class="card perm-banner" hidden>
+      <p class="perm-text">
+        Site permissions are required so VOD Ctrl+F can appear on Twitch VODs and load chat replay.
+      </p>
+      <button type="button" id="grant-perms-btn" class="btn-primary">
+        Grant Twitch Access
+      </button>
+    </div>
+
+    <form id="settings-form" class="card">
+      <div class="field-grid">
+        <div class="field">
+          <label for="scan-mode">Chat Indexing Mode</label>
+          <select id="scan-mode">
+            <option value="smart">Smart Scan (~15–20s, adaptive)</option>
+            <option value="full">Full Chat (100% exhaustive)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="lead-in">Jump Lead-in (sec)</label>
+          <input id="lead-in" type="number" min="0" max="120" step="5" value="15" />
+        </div>
+      </div>
+
+      <p class="hint">
+        Lead-in jumps slightly earlier because chat typically reacts 10–20s after the streamer speaks.
+      </p>
+
+      <div class="field">
+        <label for="cache-expiry">Auto-Clear Cached VODs</label>
+        <select id="cache-expiry">
+          <option value="24">Every 24 hours (Daily)</option>
+          <option value="168">Every 7 days</option>
+          <option value="0">Never (Manual only)</option>
+        </select>
+        <p class="hint">
+          Automatically deletes cached VOD chat logs older than this limit.
+        </p>
+      </div>
+
+      <div class="actions">
+        <button type="submit" id="save-btn" class="btn-primary">Save Settings</button>
+        <span id="save-status" class="save-status" role="status" aria-live="polite"></span>
+      </div>
+    </form>
+
+    <section class="card cache-section">
+      <div class="section-header">
+        <h2>Cached VODs <span id="cache-count" class="pill">0</span></h2>
+        <button type="button" id="clear-cache" class="link-btn danger">Clear All</button>
+      </div>
+      <div id="cache-list" class="cache-list">
+        <p class="empty-state">No VODs cached yet. Open any Twitch VOD to search.</p>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

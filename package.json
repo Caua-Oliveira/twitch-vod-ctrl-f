@@ -1,0 +1,16 @@
+{
+  "name": "vod-ctrl-f",
+  "version": "1.0.0",
+  "description": "Cross-browser extension to search Twitch VOD chat replay by keyword or username with clickable timestamps and a mention heatmap.",
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "test": "node --test tests/*.test.js",
+    "pack": "node scripts/pack.mjs"
+  }
+}
