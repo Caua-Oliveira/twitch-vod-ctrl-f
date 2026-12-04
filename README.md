@@ -2,7 +2,6 @@
 
 [![Manifest V3](https://img.shields.io/badge/Manifest-V3-9147ff.svg)](manifest.json)
 [![Browsers](https://img.shields.io/badge/Browsers-Firefox%20%7C%20Chrome%20%7C%20Edge%20%7C%20Brave-blue.svg)](#installation)
-[![Zero Dependencies](https://img.shields.io/badge/Dependencies-0-00db84.svg)](package.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 A lightweight, 100% local cross-browser extension that adds **Ctrl+F search for Twitch VOD chat replay**. Find the exact moments chat talked about a topic, streamer, or meme—or inspect every message sent by a specific viewer—and jump straight to the timestamp in the video player.
@@ -35,7 +34,7 @@ A lightweight, 100% local cross-browser extension that adds **Ctrl+F search for 
 
 ## Installation
 
-The same source folder and packaged zip work on **Firefox**, **Chrome**, **Edge**, and **Brave**.
+The same source folder works on **Firefox**, **Chrome**, **Edge**, and **Brave**.
 
 ### Firefox (Quick Test — Temporary)
 
@@ -47,11 +46,8 @@ The same source folder and packaged zip work on **Firefox**, **Chrome**, **Edge*
 
 Standard Release Firefox requires permanent add-ons to be signed by Mozilla (free and automated for private/unlisted extensions):
 
-1. Build the archive:
-   ```bash
-   npm run pack
-   ```
-2. Go to the [Mozilla Add-on Developer Hub](https://addons.mozilla.org/developers/) → **Submit a New Add-on** → choose **On your own** (unlisted) and upload `dist/VOD_CtrlF-v1.0.0.zip`.
+1. Zip `manifest.json`, `background/`, `content/`, `icons/`, `popup/`, and `src/` with `manifest.json` at the root of the `.zip`.
+2. Go to the [Mozilla Add-on Developer Hub](https://addons.mozilla.org/developers/) → **Submit a New Add-on** → choose **On your own** (unlisted) and upload the `.zip`.
 3. Download the signed `.xpi` file (~1–2 minutes) and drag-and-drop it into Firefox.
 
 *(On **Firefox Developer Edition / Nightly / ESR**, you can alternatively set `xpinstall.signatures.required` to `false` in `about:config`, rename the `.zip` to `.xpi`, and drag it into Firefox.)*
@@ -60,7 +56,7 @@ Standard Release Firefox requires permanent add-ons to be signed by Mozilla (fre
 
 1. Open `chrome://extensions` (or `edge://extensions` / `brave://extensions`).
 2. Enable **Developer mode** (top-right).
-3. Click **Load unpacked** and select this repository folder (or extract `dist/VOD_CtrlF-v1.0.0.zip` and load the extracted folder).
+3. Click **Load unpacked** and select this repository folder.
 
 ---
 
@@ -82,7 +78,7 @@ Standard Release Firefox requires permanent add-ons to be signed by Mozilla (fre
 
 ---
 
-## Architecture
+## Structure
 
 ```text
 ├── manifest.json                 # Cross-browser Manifest V3 definition
@@ -94,31 +90,14 @@ Standard Release Firefox requires permanent add-ons to be signed by Mozilla (fre
 │   └── content.js                # Drawer UI, keyboard shortcuts, and SPA route watcher
 ├── popup/
 │   ├── popup.html / .css / .js   # Settings (scan mode, lead-in, cache TTL) & cache manager
-├── src/
-│   ├── constants.js              # Shared defaults, rate-limit config, and Twitch GQL constants
-│   ├── twitch-gql.js             # Twitch GQL client (metadata + gap-aware Smart/Full chat)
-│   ├── chat-processor.js         # Keyword search, 30s burst collapsing, and user search
-│   ├── cache-store.js            # IndexedDB LRU + TTL cache
-│   └── time-utils.js             # Pure timestamp and VOD URL utilities
-├── scripts/
-│   ├── check.mjs                 # Manifest, asset, and JS syntax validator
-│   └── pack.mjs                  # Zero-dependency cross-platform ZIP packager
-└── tests/                        # Node native test runner unit tests
+├── icons/                        # Extension icons (16, 48, 128px)
+└── src/
+    ├── constants.js              # Shared defaults, rate-limit config, and Twitch GQL constants
+    ├── twitch-gql.js             # Twitch GQL client (metadata + gap-aware Smart/Full chat)
+    ├── chat-processor.js         # Keyword search, 30s burst collapsing, and user search
+    ├── cache-store.js            # IndexedDB LRU + TTL cache
+    └── time-utils.js             # Pure timestamp and VOD URL utilities
 ```
-
----
-
-## Development
-
-Requires **Node.js 20+** (no `npm install` needed):
-
-```bash
-npm run check   # Validate manifest.json, package.json, asset refs, and JS syntax
-npm test        # Run unit tests
-npm run pack    # Build dist/VOD_CtrlF-v<version>.zip
-```
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on local debugging and updating Twitch selectors or GQL hashes.
 
 ---
 
