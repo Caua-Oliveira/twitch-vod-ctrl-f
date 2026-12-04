@@ -42,16 +42,6 @@ The same source folder works on **Firefox**, **Chrome**, **Edge**, and **Brave**
 2. Click **Load Temporary Add-on...** and select `manifest.json`.
 3. Open the **VOD Ctrl+F** toolbar popup and click **Grant Twitch Access** if prompted.
 
-### Firefox (Permanent Install)
-
-Standard Release Firefox requires permanent add-ons to be signed by Mozilla (free and automated for private/unlisted extensions):
-
-1. Zip `manifest.json`, `background/`, `content/`, `icons/`, `popup/`, and `src/` with `manifest.json` at the root of the `.zip`.
-2. Go to the [Mozilla Add-on Developer Hub](https://addons.mozilla.org/developers/) → **Submit a New Add-on** → choose **On your own** (unlisted) and upload the `.zip`.
-3. Download the signed `.xpi` file (~1–2 minutes) and drag-and-drop it into Firefox.
-
-*(On **Firefox Developer Edition / Nightly / ESR**, you can alternatively set `xpinstall.signatures.required` to `false` in `about:config`, rename the `.zip` to `.xpi`, and drag it into Firefox.)*
-
 ### Chrome / Edge / Brave
 
 1. Open `chrome://extensions` (or `edge://extensions` / `brave://extensions`).
